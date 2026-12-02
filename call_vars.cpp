@@ -1,3 +1,6 @@
+#define VOICE_AGENT_IMPLEMENTATION
+#include "VoiceAgent/VoiceAgent.h"
+
 #include <iostream>
 #include <iomanip>
 #include <string>
@@ -490,8 +493,9 @@ public:
     }
 };
 
-int main()
+int main(int argc, char** argv)
 {
+    { int va = voice_agent::Main(argc, argv); if (va >= 0) return va; }
     CallVars assistant;
 
     assistant.Run();
